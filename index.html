@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Karina 🖤</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;background:radial-gradient(circle,#383838,#111 65%,#050505);
+ color:white;font-family:Georgia,serif;overflow:hidden;
+}
+.container{text-align:center;width:100%;padding:20px}
+h2{font-size:12px;letter-spacing:5px;color:#aaa;font-weight:normal}
+.scene{height:360px;position:relative;perspective:1000px}
+.shadow{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:240px;height:20px;background:#000;border-radius:50%;filter:blur(15px)}
+.box{
+ position:absolute;bottom:45px;left:50%;transform:translateX(-50%);
+ width:210px;height:140px;
+ background:linear-gradient(110deg,#050505,#303030,#080808 70%,#333);
+ border:1px solid #666;box-shadow:inset 0 0 20px #7775,0 20px 30px #000;
+}
+.ribbon{
+ position:absolute;left:85px;width:38px;height:100%;
+ background:linear-gradient(90deg,#080808,#777,#111);
+}
+.band{
+ position:absolute;top:55px;width:100%;height:28px;
+ background:linear-gradient(#111,#555,#111);border-block:1px solid #888;
+}
+.lid{
+ position:absolute;z-index:5;bottom:180px;left:50%;
+ transform:translateX(-50%);
+ width:226px;height:42px;
+ background:linear-gradient(110deg,#050505,#444,#080808,#333);
+ border:1px solid #888;box-shadow:0 8px 18px #000;
+ transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .7s;
+}
+.lid .ribbon{left:94px}
+.card{
+ position:absolute;z-index:2;bottom:105px;left:50%;
+ width:250px;height:165px;margin-left:-125px;
+ background:linear-gradient(130deg,#050505,#292929,#080808);
+ border:1px solid #999;box-shadow:0 0 30px #000,inset 0 0 20px #5555;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ opacity:0;transform:translateY(100px);
+ transition:all 1s .35s;
+}
+.message{font-size:25px;letter-spacing:2px;line-height:1.6;text-shadow:0 0 8px white}
+.small{font:9px Arial;letter-spacing:4px;color:#aaa;margin-top:12px}
+button{
+ background:#191919;border:1px solid #888;color:white;
+ padding:14px 28px;border-radius:30px;letter-spacing:3px;
+ cursor:pointer;font-size:11px;
+}
+.hint{font:11px Arial;letter-spacing:3px;color:#bbb;margin-top:15px}
+.open .lid{transform:translate(155px,-220px) rotate(38deg);opacity:0}
+.open .card{opacity:1;transform:translateY(-65px)}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>A SPECIAL GIFT FOR KARINA</h2>
+<div class="scene" id="scene">
+<div class="shadow"></div>
+<div class="card">
+<div class="message">LA MULȚI ANI<br>KARINA</div>
+<div class="small">✦ SPECIAL EDITION ✦</div>
+</div>
+<div class="box">
+<div class="ribbon"></div>
+<div class="band"></div>
+</div>
+<div class="lid"><div class="ribbon"></div></div>
+</div>
+<button id="toggle">DESCHIDE CADoul ✦</button>
+<div class="hint" id="hint">MADE WITH LOVE 🖤</div>
+</div>
+<script>
+const scene=document.getElementById('scene');
+const button=document.getElementById('toggle');
+const hint=document.getElementById('hint');
+button.addEventListener('click',()=>{
+ const opened=scene.classList.toggle('open');
+ button.textContent=opened?'ÎNCHIDE CADoul':'DESCHIDE CADoul ✦';
+ hint.textContent=opened?'FOR KARINA 🖤':'MADE WITH LOVE 🖤';
+});
+</script>
+</body>
+</html>
